@@ -10,15 +10,16 @@
 
 import os
 from datetime import timedelta
+from pathlib import Path
 
 import arcpy
 
 arcpy.env.overwriteOutput = True
 # === Set workspaces (.gdb) ===
 # raw data 
-SRC_GDB = r"C:\Users\anson\Documents\westwide_treatment_effects\raw_data\Daily_Progression_08-24-2026_15-14-04\Daily_Progression_08-24-2026_15-14-04.gdb"
+SRC_GDB = str(Path.home() / "Documents/westwide_treatment_effects/raw_data/Daily_Progression_08-24-2026_15-14-04/Daily_Progression_08-24-2026_15-14-04.gdb")
 # output data
-OUT_GDB = r"C:\Users\anson\Documents\westwide_treatment_effects\derived_data\daily_progression.gdb"
+OUT_GDB = str(Path.home() / "Documents/westwide_treatment_effects/derived_data/daily_progression.gdb")
 
 # === constants ===
 SRC_FC  = "Daily_Progression" # Name of the input feature class

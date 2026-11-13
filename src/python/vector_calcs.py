@@ -4,13 +4,15 @@
 # interpolateMomentOfBurn.py) and returns the gradient or "flow direction",
 # representing the probable direction and magnitude (speed) of the firefront.
 # not needed for the analysis.
+from pathlib import Path
+
 import arcpy
 import numpy as np
 from arcpy.sa import *
 import math
 
 # === Set workspace (.gdb) ===
-arcpy.env.workspace = r"C:\Users\anson\Documents\ArcGIS\Projects\FireSpread\FireSpread.gdb"
+arcpy.env.workspace = str(Path.home() / "Documents/ArcGIS/Projects/FireSpread/FireSpread.gdb")
 arcpy.env.overwriteOutput = True
 
 def compute_flow_vectors(dem_path):

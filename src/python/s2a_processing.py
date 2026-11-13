@@ -2,15 +2,16 @@
 # prepares raw S2A data for downstream analysis. 
 
 import os
+from pathlib import Path
 import arcpy
 from collections import defaultdict
 
 # === Workspace ===
-arcpy.env.workspace = r"C:\Users\anson\Documents\ArcGIS\Projects\az_map\imagery.gdb"
+arcpy.env.workspace = str(Path.home() / "Documents/ArcGIS/Projects/az_map/imagery.gdb")
 arcpy.env.overwriteOutput = True
 
 # === Raw data location ===
-raw_data_dir = r"C:\Users\anson\Documents\ArcGIS\Projects\az_map\raw_imagery\sentinel"
+raw_data_dir = str(Path.home() / "Documents/ArcGIS/Projects/az_map/raw_imagery/sentinel")
 
 # === Band definitions ===
 r10m_bands = ["B02", "B03", "B04", "B08"]  # Blue, Green, Red, NIR

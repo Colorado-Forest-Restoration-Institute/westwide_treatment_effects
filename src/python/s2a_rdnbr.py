@@ -2,11 +2,13 @@
 # calculates dNBR, RdNBR from S2A images following Fassnacht et al. 2021
 # https://doi.org/10.1016/j.jag.2020.102262
 
+from pathlib import Path
+
 import arcpy
 from arcpy.sa import *
 
 # === Set workspace (.gdb) ===
-arcpy.env.workspace = r"C:\Users\anson\Documents\ArcGIS\Projects\az_map\imagery.gdb"
+arcpy.env.workspace = str(Path.home() / "Documents/ArcGIS/Projects/az_map/imagery.gdb")
 arcpy.env.overwriteOutput = True
 
 # === calc immediately postfire indices ===
