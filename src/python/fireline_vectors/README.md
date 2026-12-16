@@ -26,8 +26,20 @@ daily perimeters (Sept to Nov 2026). This page says where things stand.
 ## Open
 
 - Section 11 is still in progress. It ends with a spec for the rate-of-spread
-  product.
-- Section 7 lists next steps; some predate sections 9 to 11.
+  product. Its numbers depend on the fitting grid, so a write-up waits until
+  the analysis's spatial resolution is set.
+- Thin annuli: three narrow intervals on Mangum gave headings nearly opposite
+  the wind (section 9). More frequent perimeters make this more likely.
+- Hold-out validation, split by wind speed and by treatment, to check that
+  estimation error isn't tied to the regressors (section 11, scope item 3).
+- A power check across the fire set: on Mangum alone the wind effect isn't
+  measurable (section 10).
+- WindNinja runs for the other fires, starting from `src/windninja/`
+  (section 12).
+- Section 7's older next steps were written before sections 9 to 12.
+- Outputs go to `derived_data/fireline_vectors/` and aren't in git. The
+  laptop's copy (331 MB) wasn't moved to the work PC; rerun the scripts to
+  rebuild it (the five Mangum fits take about 25 minutes).
 
 ## Scripts
 
