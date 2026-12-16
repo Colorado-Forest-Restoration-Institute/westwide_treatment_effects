@@ -21,6 +21,22 @@ No existing script was modified; everything new lives in this folder.
 - FEM is a solver, not the missing ingredient. The textbook FEM formulation
   (Laplace interpolation) gave smoother arrows and worse arrival times.
 
+## Write-ups
+
+Illustrated pages written from these notes, published as Claude artifacts.
+They are private: each link opens only for its owner (Anson) while signed in to
+claude.ai. To give someone else access, share the page from claude.ai.
+
+- [Which Way the Fire Went](https://claude.ai/artifact/2jesjxXesqZcTGhapfLQp5)
+  (updated 2026-09-15): why the flow-direction raster looked wrong, and P0-P4
+  compared on the synthetic fires and the Pocket fire (sections 1-5).
+- [The Inverse Huygens Method](https://claude.ai/artifact/3jZSJivnwCNM9fxkadHLaF)
+  (updated 2026-10-28): how P3 works, with a worked example and the Mangum
+  fit (P3 in section 3, and section 9).
+- [Wind, Circularity and the Mangum Fire](https://claude.ai/artifact/KN7Xb7MUwUnAf7m7wahfr4)
+  (updated 2026-10-29): which heading priors are admissible, and the five
+  matched fits on the Mangum fire (section 10).
+
 ## Setup
 
 - Input: `Daily_Progression_countdown` (polygonToRaster.py), 1751 x 1537 cells
