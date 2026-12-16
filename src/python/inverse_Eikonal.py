@@ -4,6 +4,8 @@
 # takes a partially known fire arrival-time raster and fills in missing values by
 # solving a smoothed inverse Eikonal problem using PyTorch optimization, then
 # outputs the completed raster to ArcGIS.
+from pathlib import Path
+
 import arcpy
 import numpy as np
 import torch
@@ -11,7 +13,7 @@ import torch.nn.functional as F
 import matplotlib.pyplot as plt
 
 # --- Load observed arrival time raster ---
-arcpy.env.workspace = r"C:\Users\anson\Documents\ArcGIS\Projects\FireSpread\FireSpread.gdb"
+arcpy.env.workspace = str(Path.home() / "Documents/ArcGIS/Projects/FireSpread/FireSpread.gdb")
 obs_arrival_time = arcpy.RasterToNumPyArray("irPerimsTimed_PolygonToLine_PolylineToRaster", nodata_to_value=-1)
 
 # --- Convert to PyTorch ---

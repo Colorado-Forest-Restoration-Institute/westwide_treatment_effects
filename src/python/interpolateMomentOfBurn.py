@@ -14,6 +14,7 @@
 # values rest on that origin-point guess) so it can be dropped downstream.
 
 import os
+from pathlib import Path
 
 import arcpy
 import numpy as np
@@ -23,7 +24,7 @@ arcpy.env.overwriteOutput = True
 
 # === workspace (.gdb) ===
 # polygonToRaster.py writes here
-GDB     = r"C:\Users\anson\Documents\westwide_treatment_effects\derived_data\daily_progression.gdb"
+GDB     = str(Path.home() / "Documents/westwide_treatment_effects/derived_data/daily_progression.gdb")
 IN_RAS  = "Daily_Progression_countdown"    # output of polygonToRaster.py
 OUT_RAS = "Daily_Progression_momentOfBurn"  # base name; METHOD is appended below
 

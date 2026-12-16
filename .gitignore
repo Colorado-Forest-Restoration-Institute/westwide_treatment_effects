@@ -140,6 +140,8 @@ raw/
 tidy/
 *.csv
 *.tsv
+*.npy
+*.npz
 
 # Spatial data / GIS
 # Rasters

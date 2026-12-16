@@ -1,10 +1,12 @@
 # === description ====
 # EXPERIMENTAL
 # Color balances raster mosaics.
+from pathlib import Path
+
 import arcpy
 
 # === Set workspace (.gdb) ===
-arcpy.env.workspace = r"C:\Users\anson\Documents\ArcGIS\Projects\FireSpread\FireSpread.gdb"
+arcpy.env.workspace = str(Path.home() / "Documents/ArcGIS/Projects/FireSpread/FireSpread.gdb")
 arcpy.env.overwriteOutput = True
 
 # === Color balance superDove mosaic ====

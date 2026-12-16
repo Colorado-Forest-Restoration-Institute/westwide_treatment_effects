@@ -29,6 +29,7 @@
 
 import os
 from datetime import timedelta
+from pathlib import Path
 
 import arcpy
 
@@ -36,7 +37,7 @@ arcpy.env.overwriteOutput = True
 
 # === workspace (.gdb) ===
 # nestPerimeters.py writes here
-GDB     = r"C:\Users\anson\Documents\westwide_treatment_effects\derived_data\daily_progression.gdb"
+GDB     = str(Path.home() / "Documents/westwide_treatment_effects/derived_data/daily_progression.gdb")
 IN_FC   = "Daily_Progression_boxed"   # output of nestPerimeters.py
 OUT_FC  = "Daily_Progression_timed"   # this script's output
 

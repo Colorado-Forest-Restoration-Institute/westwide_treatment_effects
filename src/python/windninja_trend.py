@@ -2,12 +2,13 @@
 # builds interpolations of windninja data. not needed for the analysis.
 
 import os, uuid
+from pathlib import Path
 import arcpy
 from arcpy.sa import *
 import time
 
 # === Workspace for final outputs ===
-arcpy.env.workspace = r"C:\Users\anson\Documents\ArcGIS\Projects\FireSpread\FireSpread.gdb"
+arcpy.env.workspace = str(Path.home() / "Documents/ArcGIS/Projects/FireSpread/FireSpread.gdb")
 arcpy.env.overwriteOutput = True
 
 # === Fresh scratch GDB for temps ===
@@ -26,7 +27,7 @@ arcpy.env.cellSize = cell_size
 arcpy.env.extent = template.extent
 
 # === Input shapefiles ===
-raw_data_dir = r"C:\Users\anson\Documents\ArcGIS\Projects\az_map\WindNinja\full_run"
+raw_data_dir = str(Path.home() / "Documents/ArcGIS/Projects/az_map/WindNinja/full_run")
 
 def parse_datetime_from_name(fname):
     parts = fname.split("_")

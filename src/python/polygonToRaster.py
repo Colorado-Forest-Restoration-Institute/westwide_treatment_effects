@@ -12,6 +12,7 @@
 # extinction" raster consumed by interpolateMomentOfBurn.py.
 
 import os
+from pathlib import Path
 
 import arcpy
 
@@ -19,7 +20,7 @@ arcpy.env.overwriteOutput = True
 
 # === workspace (.gdb) ===
 # calculateTimeFields.py writes here
-GDB     = r"C:\Users\anson\Documents\westwide_treatment_effects\derived_data\daily_progression.gdb"
+GDB     = str(Path.home() / "Documents/westwide_treatment_effects/derived_data/daily_progression.gdb")
 IN_FC   = "Daily_Progression_timed"       # output of calculateTimeFields.py
 OUT_RAS = "Daily_Progression_countdown"   # this script's output
 
