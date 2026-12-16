@@ -16,8 +16,10 @@ No existing script was modified; everything new lives in this folder.
   read arrows off the fitted model. Median direction error: steady wind
   44° → 6°, shifting wind 37° → 16°. Weakness: windless fire 14° against 6°.
 - Perimeters alone can't separate anisotropy ("spreads faster toward NE") from
-  heterogeneity ("fuel is faster in the NE"). A wind/slope heading prior breaks
-  the tie; even a biased, noisy prior helped (see P3 + prior).
+  heterogeneity ("fuel is faster in the NE"). A wind/slope heading prior broke
+  the tie on synthetic fires, but on Mangum no prior improved the fit and
+  priors would bias the planned analyses, so the product ships prior-free
+  (section 10).
 - FEM is a solver, not the missing ingredient. The textbook FEM formulation
   (Laplace interpolation) gave smoother arrows and worse arrival times.
 
@@ -207,6 +209,9 @@ tangential information. Useful roles once a model exists:
 
 ## 7. Next steps (by expected payoff)
 
+Written 2026-09-15, before sections 9-12. Item 1 is superseded by section 10
+(no heading prior). The current open list is in this folder's README.
+
 1. Heading prior for Pocket from WindNinja + slope (Rothermel-style vector
    sum); rerun P3. (`windninja_trend.py` references
    `ArcGIS/Projects/az_map/WindNinja/full_run`, not present on this machine.)
@@ -273,6 +278,11 @@ Per-cell medians: P3 52 deg, P0 78 deg. So the method recovers real,
 time-specific wind information from perimeter shape alone. P0 does not clear
 the null.
 
+**Open failure mode: thin annuli.** Three thin early annuli (idx 2, 3, 11) put
+the fitted heading 135-172 deg from the wind; one is nearly reversed. Not yet
+investigated. It matters more after section 11, because more frequent
+perimeters make every annulus thinner.
+
 ## 10. Causal design: which priors are admissible (2026-10-28)
 
 Driven by a key constraint from AC: the project will eventually estimate
@@ -320,6 +330,13 @@ Heading moves a lot (51.5 -> 34.7 deg), because heading is exactly what the
 perimeters leave under-determined. General rule: **circularity threatens the
 outputs the data does not already constrain.**
 
+Caveats: the speed estimate may be stable partly because there is little wind
+signal to distort; a stronger true effect could be contaminated more. The
+`full` mode's eccentricity comes from Alexander's L/B relation, which assumes
+10 m winds, but the WindNinja fields are 20 ft winds (section 12). That only
+affects `full`. Wind-derived eccentricity (median 0.86, L/B about 2.0) is far
+more anisotropic than the perimeters support (fitted about 0.6, L/B about 1.3).
+
 **No prior improves the fit** (0.188 -> 0.190/0.191). So the practical case for
 a prior fails before the causal argument is even needed. Ship prior-free.
 
@@ -339,7 +356,13 @@ a deterministic function of the measured wind, so conditioning on that same
 measured wind absorbs it exactly). But that forces adjustment, removing the
 freedom to decide on causal grounds - and thinning opens canopy, which raises
 midflame wind, making wind a potential MEDIATOR of the treatment effect.
-Check whether the WindNinja runs used a static roughness layer.
+Answered 2026-12-16 (section 12): the runs used one static vegetation class
+(`vegetation = trees`), so the modelled wind does not respond to treatment and
+adjusting for it cannot block a canopy-opening pathway.
+
+Wind can still be a CONFOUNDER: treatments are placed by access and terrain,
+and terrain shapes local wind. That is a reason to adjust for wind whatever
+the estimator reads.
 
 **Power warning.** The wind effect is not measurable on one fire: +9.3%/m/s
 between days, 95% CI -27% to +32% over 11 intervals; indistinguishable from
@@ -347,6 +370,16 @@ zero within days in every mode. Daily averaging smooths away the hours when
 fires run.
 
 ## 11. Treatment resolvability (in progress)
+
+Scope (AC, 2026-10-29): this work only has to deliver a rate-of-spread
+estimate fit to serve as the response in the treatment model; AC builds that
+model. "Fit to serve" means four things:
+1. Nothing on the model's right-hand side went into the estimate (section 10:
+   prior-free).
+2. The right response: `exp(a)` or `F`, not path speed.
+3. Estimation error not correlated with the regressors. Untested; a hold-out
+   check stratified by wind speed and by treatment would show it.
+4. Fine enough resolution to see treatment units (this section).
 
 The threat to the treatment estimand is not circularity but ATTENUATION. `a`
 lives on a 500 m control grid; treatment units are often a few hundred metres,
@@ -449,7 +482,7 @@ buys more than any amount of estimator tuning.
 **Caveats:** one synthetic fire, one patch size for the cadence test, one true
 multiplier, and synthetic perimeters are error-free. Real sub-daily perimeters
 are noisier, and denser perimeters mean thinner annuli - the known failure mode
-from section 10. The gain is probably optimistic.
+from section 9. The gain is probably optimistic.
 
 ### Spec implied for the ROS product
 - Prior-free (section 10).
@@ -459,6 +492,29 @@ from section 10. The gain is probably optimistic.
 - Publish the attenuation factor alongside the raster, from this experiment,
   so downstream coefficients can be corrected or at least bounded.
 - Expect ~25-40% recovery at 400 m units on daily perimeters; ~70% at ~5 h.
+
+## 12. WindNinja runs behind `kaibab/wind_out` (recovered 2026-12-16)
+
+Found on the laptop in WSL (Ubuntu-22.04), at
+`~/common/Documents/az_case_study/windninja_data/`. The run script and config
+are now in `src/windninja/`, whose README has the details.
+
+- WindNinja was built from source (github.com/firelab/windninja) in WSL and
+  run with `WindNinja_cli`, one day at a time for 11-30 June 2020.
+- Point initialization from one RAWS station, QWSA3 (QBMA3 and QFSA3 were
+  downloaded but commented out), with diurnal winds and non-neutral
+  stability. 100 m mesh, 30-minute steps.
+- **Output height is 20 ft, not 10 m.** Convert before using any 10 m
+  relationship, such as Alexander's L/B.
+- **Vegetation is one static class (`trees`).** The modelled wind does not
+  change with treatment, which answers the mediator question in section 10.
+- With one station, the station sets the timing and the overall speed and
+  direction; spatial variation comes only from how WindNinja routes that wind
+  over the terrain.
+- Left on the laptop: the input DEM (`dem_windninja.tif`, 163 MB, in WSL), the
+  raw shapefile output (`out/`, already converted to `kaibab/wind_out`), and a
+  copy of the files, including the three station CSVs, at
+  `Desktop\windninja_wsl_scripts`.
 
 ## Sources
 

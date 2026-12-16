@@ -66,15 +66,16 @@ What exists now:
 └── src/
     ├── data_prep/
     │   └── pull_data.R           # LANDFIRE BPS, TWIG treatments, fire perimeters
+    ├── windninja/                # WindNinja run script and config (run in WSL)
     └── python/                   # run with ArcGIS Pro's Python (arcpy)
         ├── moment_of_burn/       # daily perimeters -> moment-of-burn raster
         ├── fireline_vectors/     # research: fireline speed and direction
         └── raster_patch_swap/    # tool: swap circular patches between rasters
 ```
 
-Each folder under `src/python/` has its own README or notes. `pull_data.R`
-currently downloads into `data/raw/`, while the Python scripts read
-`raw_data/`.
+Each folder under `src/python/`, and `src/windninja/`, has its own README or
+notes. `pull_data.R` currently downloads into `data/raw/`, while the Python
+scripts read `raw_data/`.
 
 Planned, not built yet:
 
