@@ -25,7 +25,7 @@ processing, analysis, and figure/report generation.
 
 <!-- centered + sized using HTML heading -->
 <h3 align="center"><strong>This is a work in progress!</strong></h3>
-<h3 align="center"><strong>Expected completion: Q1 2027</strong></h3>
+<h3 align="center"><strong>Expected completion: Q2 2027</strong></h3>
 
 Badges
 ------
