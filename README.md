@@ -55,35 +55,35 @@ pull_data.R script to download raw data. Expect 10-20 gigabytes.
 
 Project structure
 -----------------
+What exists now:
+
 ```
-.  
-├── README.md  
-├── .gitignore  
-├── renv.lock  
-├── data/  
-│   ├── raw/            # fill with raw data using pull_data.R  
-│   └── tidy/           # analysis-ready derived data outputs  
-├── src/                # main analysis code in here
-│   ├── data_prep/  
-│   │   ├── pull_data.R
-│   │   └── prepare_data.R  
-│   ├── analysis/  
-│   │   ├── burn_severity.R
-│   │   ├── fire_spread.R
-│   │   └── resilience.R  
-│   ├── models/  
-│   │   ├── burn_severity_model.stan  
-│   │   ├── fire_spread_model.stan  
-│   │   └── resilience_model.stan  
-│   ├── utilities/  
-│   │   ├── plot_helpers.R  
-│   │   └── raster_helpers.R  
-│   └── run_pipeline.R  
-├── figures/            # generated; ignored by git  
-└── tests/              # ancillary analysis
-    ├── conditional_independence.R  
-    └── test_data_prep.R  
+.
+├── README.md
+├── renv.lock, .Rprofile, renv/   # R package versions (renv)
+├── raw_data/                     # input data; ignored by git
+├── derived_data/                 # script outputs; ignored by git
+└── src/
+    ├── data_prep/
+    │   └── pull_data.R           # LANDFIRE BPS, TWIG treatments, fire perimeters
+    └── python/                   # run with ArcGIS Pro's Python (arcpy)
+        ├── moment_of_burn/       # daily perimeters -> moment-of-burn raster
+        ├── fireline_vectors/     # research: fireline speed and direction
+        └── raster_patch_swap/    # tool: swap circular patches between rasters
 ```
+
+Each folder under `src/python/` has its own README or notes. `pull_data.R`
+currently downloads into `data/raw/`, while the Python scripts read
+`raw_data/`.
+
+Planned, not built yet:
+
+- `src/data_prep/prepare_data.R`: turn the raw downloads into analysis-ready data.
+- `src/analysis/` and `src/models/`: burn severity, fire spread and resilience
+  analyses, with their Stan models.
+- `src/run_pipeline.R`: run the whole analysis end to end.
+- `tests/`: checks on data prep and key assumptions, such as conditional
+  independence.
 
 Usage
 -----
