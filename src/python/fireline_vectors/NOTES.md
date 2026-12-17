@@ -511,6 +511,14 @@ are now in `src/windninja/`, whose README has the details.
 - With one station, the station sets the timing and the overall speed and
   direction; spatial variation comes only from how WindNinja routes that wind
   over the terrain.
+- **Speeds are probably mph, not m/s** (found 2026-12-16). The config doesn't
+  set `output_speed_units`, and WindNinja's default is mph. Everything here
+  that reads the Mangum wind as m/s (`mangum_prep.py`, the per-m/s effects in
+  section 10, `MIN_SPEED` in `mangum_blind_check.py`) may be off by a factor
+  of 2.24. Directions are unaffected. Not yet confirmed against the QWSA3
+  station file on the laptop.
+- Pocket now has its own wind, from hourly HRRR, in m/s:
+  `derived_data/windninja/pocket/` (see `src/windninja/README.md`).
 - Left on the laptop: the input DEM (`dem_windninja.tif`, 163 MB, in WSL), the
   raw shapefile output (`out/`, already converted to `kaibab/wind_out`), and a
   copy of the files, including the three station CSVs, at
